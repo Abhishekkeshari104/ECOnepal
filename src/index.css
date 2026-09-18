@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  /* Refined, clean focus styles for civic accessibility */
+  *:focus-visible {
+    outline: 2px solid #166534;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom map marker animations and clean styling */
+.custom-picker-pin, .route-target-pin, .collector-gps-pin {
+  transition: transform 0.15s ease-out;
+}
+
+/* Civic card hover state */
+.civic-card-interactive {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}

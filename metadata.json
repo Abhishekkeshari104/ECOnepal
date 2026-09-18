@@ -1,0 +1,6 @@
+{
+  "name": "Eco Nepal",
+  "description": "Smart Solid Waste Reporting & Collection Platform connecting Citizens, Waste Collectors, and Municipal Authorities.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
