@@ -92,16 +92,16 @@ export const CompletePickupModal: React.FC<CompletePickupModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
       <div
         id="complete-pickup-modal"
-        className="relative w-full max-w-xl bg-white rounded-lg shadow-xl overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-xl bg-white rounded-2xl overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-emerald-950 text-white flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold tracking-tight">Submit Solid Waste Collection Verification</h3>
-            <p className="text-xs text-emerald-200 mt-0.5">
+            <p className="text-xs text-emerald-100 mt-1">
               Task Ref: <span className="font-mono">{report.reportCode}</span> • {report.location.address}
             </p>
           </div>
@@ -132,18 +132,18 @@ export const CompletePickupModal: React.FC<CompletePickupModalProps> = ({
             </p>
 
             {proofImageUrl ? (
-              <div className="relative aspect-video rounded-md overflow-hidden border border-slate-200 bg-slate-900">
+              <div className="relative aspect-video rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
                 <img src={proofImageUrl} alt="Proof" className="w-full h-full object-cover" />
                 <button
                   onClick={() => setProofImageUrl('')}
-                  className="absolute top-2 right-2 bg-rose-700 hover:bg-rose-800 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-xs border border-rose-900"
+                  className="absolute top-2 right-2 bg-rose-700 hover:bg-rose-800 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md"
                 >
                   Change Photo
                 </button>
               </div>
             ) : (
               <div className="space-y-2">
-                <div className="border-2 border-dashed border-slate-300 hover:border-emerald-700 rounded-md p-4 text-center bg-slate-50 transition-colors">
+                <div className="border border-dashed border-slate-300 hover:border-emerald-950 rounded-lg p-4 text-center transition-colors">
                   <input
                     type="file"
                     id="collector-proof-upload"
@@ -155,9 +155,7 @@ export const CompletePickupModal: React.FC<CompletePickupModalProps> = ({
                     htmlFor="collector-proof-upload"
                     className="flex flex-col items-center justify-center cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center mb-1 border border-emerald-200">
-                      <Camera className="w-4 h-4" />
-                    </div>
+                    <Camera className="w-5 h-5 text-emerald-950 mb-1" />
                     <span className="font-semibold text-slate-800">Upload site completion photo</span>
                     <span className="text-[10px] text-slate-500 mt-0.5">JPEG, PNG or WEBP from field device</span>
                   </label>
@@ -173,12 +171,12 @@ export const CompletePickupModal: React.FC<CompletePickupModalProps> = ({
                         key={idx}
                         type="button"
                         onClick={() => setProofImageUrl(s.url)}
-                        className="p-1 border border-slate-200 hover:border-emerald-700 rounded-md text-left group cursor-pointer bg-white"
+                        className="text-left group cursor-pointer"
                       >
                         <img
                           src={s.url}
                           alt={s.label}
-                          className="w-full h-12 object-cover rounded-sm mb-1"
+                          className="w-full h-12 object-cover rounded-lg mb-1"
                         />
                         <p className="text-[10px] text-slate-700 truncate font-medium">{s.label}</p>
                       </button>
@@ -212,9 +210,9 @@ export const CompletePickupModal: React.FC<CompletePickupModalProps> = ({
               <label className="block font-semibold text-slate-800 mb-1">
                 Material Classification
               </label>
-              <div className="p-1.5 bg-slate-100 border border-slate-200 rounded-md text-slate-800 font-medium flex items-center justify-between">
+              <div className="text-slate-800 font-medium flex items-center justify-between">
                 <span>{report.wasteCategory}</span>
-                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 uppercase">
+                <span className="text-[10px] font-semibold text-slate-600 uppercase">
                   {report.urgency} Urgency
                 </span>
               </div>
@@ -235,8 +233,8 @@ export const CompletePickupModal: React.FC<CompletePickupModalProps> = ({
             />
           </div>
 
-          <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-md text-emerald-950 flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+          <div className="pt-3 border-t border-slate-200 text-slate-700 flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-950 shrink-0 mt-0.5" />
             <p className="text-[11px] leading-relaxed">
               Submitting this record will mark the report <strong className="font-mono">VERIFIED_COMPLETED</strong>, award civic incentive points to citizen <strong>{report.citizenName}</strong>, and notify the Ward Sanitation Supervisor.
             </p>
@@ -244,7 +242,7 @@ export const CompletePickupModal: React.FC<CompletePickupModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <div className="px-6 py-3 border-t border-slate-200 flex items-center justify-between">
           <button
             type="button"
             onClick={onClose}
@@ -257,7 +255,7 @@ export const CompletePickupModal: React.FC<CompletePickupModalProps> = ({
             type="button"
             disabled={isSubmitting}
             onClick={handleSubmit}
-            className="px-4 py-1.5 bg-emerald-800 hover:bg-emerald-900 disabled:opacity-50 text-white font-semibold text-xs rounded-md shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer border border-emerald-950"
+            className="px-4 py-1.5 bg-emerald-950 hover:bg-emerald-900 disabled:opacity-50 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             {isSubmitting ? (
               <span>Submitting Verification...</span>

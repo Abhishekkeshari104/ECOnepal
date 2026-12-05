@@ -73,15 +73,15 @@ export const RewardsModal: React.FC<RewardsModalProps> = ({ isOpen, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
       <div
         id="citizen-rewards-modal"
-        className="relative w-full max-w-2xl bg-white rounded-lg shadow-xl overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-2xl bg-white rounded-2xl overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]"
       >
         {/* Modal Header */}
         <div className="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-md bg-white/10 border border-white/20 flex items-center justify-center text-amber-300">
+            <div className="w-8 h-8 rounded-md bg-white/10 border border-white/20 flex items-center justify-center text-white">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
@@ -111,10 +111,7 @@ export const RewardsModal: React.FC<RewardsModalProps> = ({ isOpen, onClose }) =
             </div>
           </div>
           <div className="text-right">
-            <span className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300">
-              Verified Citizen Reporter
-            </span>
-            <p className="text-[11px] text-slate-500 mt-1">10 pts Base + 10 pts Recyclables bonus</p>
+            <p className="text-[11px] text-slate-600">10 base points · 10 recyclable bonus</p>
           </div>
         </div>
 
@@ -146,7 +143,7 @@ export const RewardsModal: React.FC<RewardsModalProps> = ({ isOpen, onClose }) =
 
         {/* Alert Notifications */}
         {redeemedCode && (
-          <div className="m-6 p-4 bg-emerald-50 border border-emerald-300 rounded-md text-xs space-y-1.5">
+          <div className="mx-6 mt-4 pb-4 border-b border-slate-200 text-xs space-y-2">
             <div className="flex items-center gap-2 text-emerald-950 font-bold">
               <CheckCircle2 className="w-4 h-4 text-emerald-700" />
               <span>Voucher Successfully Issued: {redeemedCode.title}</span>
@@ -154,7 +151,7 @@ export const RewardsModal: React.FC<RewardsModalProps> = ({ isOpen, onClose }) =
             <p className="text-slate-600 text-[11px]">
               Present this official digital redemption token at your Ward Sanitation Office or partner desk:
             </p>
-            <div className="p-2 bg-white rounded border border-emerald-300 font-mono font-bold text-sm text-emerald-900 tracking-wider inline-block">
+            <div className="font-mono font-bold text-sm text-emerald-950 tracking-wider">
               {redeemedCode.code}
             </div>
           </div>
@@ -172,61 +169,51 @@ export const RewardsModal: React.FC<RewardsModalProps> = ({ isOpen, onClose }) =
           {loading ? (
             <div className="text-center py-8 text-slate-500 text-xs font-mono">Loading civic catalog...</div>
           ) : activeTab === 'catalog' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="divide-y divide-slate-200">
               {catalog.map((item) => {
                 const canAfford = (user?.rewardPoints || 0) >= item.pointsRequired;
                 return (
                   <div
                     key={item.id}
-                    className="p-3.5 rounded-md border border-slate-200 bg-white hover:border-slate-300 transition-all flex flex-col justify-between"
+                    className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
-                    <div>
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
-                          {item.badge}
-                        </span>
-                        <span className="font-bold font-mono text-sm text-emerald-800">
-                          {item.pointsRequired} pts
-                        </span>
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="flex items-center gap-3">
+                        <h4 className="text-sm font-semibold text-slate-900">{item.title}</h4>
+                        <span className="shrink-0 text-xs font-semibold text-emerald-950">{item.pointsRequired} pts</span>
                       </div>
-                      <h4 className="text-xs font-bold text-slate-900">{item.title}</h4>
-                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">{item.description}</p>
-                      <p className="text-[10px] font-medium text-slate-500 mt-2">
-                        Issued by: {item.partnerName}
-                      </p>
+                      <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
+                      <p className="text-xs text-slate-500">Issued by {item.partnerName}</p>
                     </div>
-
-                    <div className="mt-3 pt-3 border-t border-slate-100">
-                      <button
-                        onClick={() => handleRedeem(item)}
-                        disabled={!canAfford || redeemingId === item.id}
-                        className={`w-full py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer border ${
-                          canAfford
-                            ? 'bg-emerald-800 hover:bg-emerald-900 text-white border-emerald-950 shadow-xs'
-                            : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
-                        }`}
-                      >
-                        {redeemingId === item.id
-                          ? 'Generating Voucher...'
-                          : canAfford
-                          ? 'Redeem Incentive'
-                          : `Requires ${item.pointsRequired - (user?.rewardPoints || 0)} more pts`}
-                      </button>
-                    </div>
+                    <button
+                      onClick={() => handleRedeem(item)}
+                      disabled={!canAfford || redeemingId === item.id}
+                      className={`sm:min-w-44 px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        canAfford
+                          ? 'bg-emerald-950 hover:bg-emerald-900 text-white'
+                          : 'bg-slate-100 text-slate-500 cursor-not-allowed'
+                      }`}
+                    >
+                      {redeemingId === item.id
+                        ? 'Generating voucher…'
+                        : canAfford
+                        ? 'Redeem incentive'
+                        : `Requires ${item.pointsRequired - (user?.rewardPoints || 0)} more pts`}
+                    </button>
                   </div>
                 );
               })}
             </div>
           ) : (
             /* Points Transaction History */
-            <div className="space-y-2">
+            <div className="divide-y divide-slate-200">
               {history.length === 0 ? (
                 <div className="text-center py-8 text-slate-400 text-xs">No points ledger activity recorded yet.</div>
               ) : (
                 history.map((tx) => (
                   <div
                     key={tx.id}
-                    className="p-3 rounded-md border border-slate-200 bg-slate-50 flex items-center justify-between text-xs"
+                    className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4 text-xs"
                   >
                     <div>
                       <p className="font-semibold text-slate-900">{tx.title}</p>
@@ -250,10 +237,10 @@ export const RewardsModal: React.FC<RewardsModalProps> = ({ isOpen, onClose }) =
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 text-right">
+        <div className="px-6 py-3 border-t border-slate-200 text-right">
           <button
             onClick={onClose}
-            className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-md transition-colors cursor-pointer border border-slate-950"
+            className="px-3.5 py-1.5 bg-emerald-950 hover:bg-emerald-900 text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer"
           >
             Close
           </button>

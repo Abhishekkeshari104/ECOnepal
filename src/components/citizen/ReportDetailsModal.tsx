@@ -10,6 +10,7 @@ import {
   Phone,
   ShieldCheck,
   Scale,
+  Check,
 } from 'lucide-react';
 import { WasteReport, ReportStatus } from '../../types';
 import { LeafletMap } from '../map/LeafletMap';
@@ -42,13 +43,13 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
   const isCancelled = report.status === 'CANCELLED';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
       <div
         id="report-details-modal"
-        className="relative w-full max-w-3xl bg-white rounded-lg shadow-xl overflow-hidden border border-slate-200 flex flex-col max-h-[92vh]"
+        className="relative w-full max-w-3xl bg-white rounded-2xl overflow-hidden border border-slate-200 flex flex-col max-h-[92vh]"
       >
         {/* Case Management Header (Prompt Section 9) */}
-        <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-emerald-950 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div>
               <div className="flex items-center gap-2">
@@ -56,12 +57,12 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
                 <span className="text-base font-bold font-mono tracking-tight text-white">{report.reportCode}</span>
               </div>
               <p className="text-xs text-slate-300 mt-0.5">
-                Kathmandu Metropolitan City • Sanitation Case Management
+                Kalaiya Sub-Metropolitan City • Sanitation Case Management
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded text-xs font-bold font-mono bg-emerald-900/90 text-emerald-200 border border-emerald-700 uppercase tracking-wide">
+            <span className="px-2.5 py-1 rounded text-xs font-semibold font-mono bg-white/10 text-white border border-white/20 uppercase tracking-wide">
               {report.status.replace(/_/g, ' ')}
             </span>
             <button
@@ -74,7 +75,7 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
         </div>
 
         {/* Structured Case Metadata Bar */}
-        <div className="px-6 py-2.5 bg-slate-100 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+        <div className="px-6 py-3 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
           <div>
             <span className="text-slate-500 text-[10px] uppercase font-semibold block">Reported By</span>
             <span className="font-semibold text-slate-800 truncate block">{report.citizenName}</span>
@@ -120,8 +121,8 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
 
           {/* 7-Stage Progress Timeline */}
           {!isRejected && !isCancelled && (
-            <div className="bg-slate-50 p-3.5 rounded-md border border-slate-200">
-              <p className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">Sanitation Workflow Progression</p>
+            <div className="py-3 border-y border-slate-200">
+              <p className="text-xs font-semibold text-slate-800 mb-3">Sanitation workflow</p>
               <div className="relative flex items-center justify-between">
                 {/* Connecting background line */}
                 <div className="absolute top-3 left-3 right-3 h-0.5 bg-slate-200 -z-0" />
@@ -133,15 +134,15 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
                   return (
                     <div key={stg.status} className="relative z-10 flex flex-col items-center">
                       <div
-                        className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] transition-colors ${
+                        className={`w-6 h-6 rounded-full flex items-center justify-center font-semibold text-[10px] transition-colors ${
                           isCurrent
-                            ? 'bg-emerald-800 text-white ring-2 ring-emerald-200 shadow-xs'
+                            ? 'bg-emerald-950 text-white'
                             : isDone
-                            ? 'bg-emerald-700 text-white'
+                            ? 'bg-emerald-950 text-white'
                             : 'bg-white border border-slate-300 text-slate-400'
                         }`}
                       >
-                        {isDone ? '✓' : idx + 1}
+                        {isDone ? <Check className="w-4 h-4" /> : idx + 1}
                       </div>
                       <span
                         className={`text-[10px] mt-1 text-center whitespace-nowrap ${
@@ -171,7 +172,7 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
                   {new Date(report.createdAt).toLocaleDateString()}
                 </span>
               </div>
-              <div className="aspect-video rounded-md overflow-hidden border border-slate-200 bg-slate-900">
+              <div className="aspect-video rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
                 <img
                   src={report.imageUrl}
                   alt="Waste Report Evidence"
@@ -191,13 +192,13 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
                 )}
               </div>
               {report.collectionProof ? (
-                <div className="aspect-video rounded-md overflow-hidden border border-emerald-300 bg-slate-900 relative">
+                <div className="aspect-video rounded-lg overflow-hidden border border-slate-200 bg-slate-100 relative">
                   <img
                     src={report.collectionProof.proofImageUrl}
                     alt="Collection Proof"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute bottom-2 left-2 right-2 bg-slate-900/85 backdrop-blur-xs text-white p-2 rounded text-[11px] border border-white/10">
+                  <div className="absolute bottom-2 left-2 right-2 bg-slate-950/85 text-white p-2 rounded-md text-[11px]">
                     <p className="font-medium truncate">{report.collectionProof.remarks}</p>
                     {report.collectionProof.collectedWeightKg && (
                       <p className="text-emerald-400 font-bold flex items-center gap-1 mt-0.5">
@@ -208,7 +209,7 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="aspect-video rounded-md border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-center p-4">
+                <div className="aspect-video rounded-lg border border-dashed border-slate-300 flex flex-col items-center justify-center text-center p-4">
                   <Truck className="w-7 h-7 text-slate-300 mb-1.5" />
                   <p className="text-xs font-semibold text-slate-600">Pending Field Collection</p>
                   <p className="text-[11px] text-slate-400 mt-0.5">
@@ -221,7 +222,7 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
 
           {/* Description & Location Info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-2.5 bg-slate-50 p-3.5 rounded-md border border-slate-200 text-xs">
+            <div className="space-y-3 pb-4 border-b border-slate-200 text-xs">
               <h5 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Incident Information</h5>
               <div>
                 <span className="text-slate-500 font-medium">Description:</span>
@@ -231,14 +232,14 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
               </div>
 
               {report.verificationNotes && (
-                <div className="p-2 bg-emerald-50 border border-emerald-200 rounded text-emerald-950">
+                <div className="border-l-2 border-emerald-950 pl-3 text-slate-700">
                   <span className="font-semibold">Municipal Verification Note:</span>
                   <p className="mt-0.5">{report.verificationNotes}</p>
                 </div>
               )}
 
               {report.rewardEarned ? (
-                <div className="p-2 bg-amber-50 border border-amber-200 rounded text-amber-950 flex items-center justify-between">
+                <div className="flex items-center justify-between text-slate-700">
                   <span className="font-semibold">Civic Points Awarded:</span>
                   <span className="font-bold font-mono text-sm text-amber-800">+{report.rewardEarned} pts</span>
                 </div>
@@ -246,14 +247,12 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
             </div>
 
             {/* Assigned Collector Details */}
-            <div className="space-y-2.5 bg-slate-50 p-3.5 rounded-md border border-slate-200 text-xs">
+            <div className="space-y-3 pb-4 border-b border-slate-200 text-xs">
               <h5 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Assigned Ward Vehicle</h5>
               {report.assignedCollectorName ? (
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-md bg-blue-50 border border-blue-200 text-blue-800 flex items-center justify-center font-bold">
-                      <Truck className="w-4 h-4" />
-                    </div>
+                    <Truck className="w-5 h-5 text-emerald-950" />
                     <div>
                       <p className="font-bold text-slate-900">{report.assignedCollectorName}</p>
                       <p className="text-[11px] text-slate-500">
@@ -269,7 +268,7 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
                   )}
                   <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
                     <span className="text-slate-500">Vehicle Status:</span>
-                    <span className="font-semibold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 text-[11px]">
+                    <span className="font-semibold text-emerald-950 text-[11px]">
                       {report.status === 'COLLECTOR_EN_ROUTE' ? 'En Route to Location' : 'Assigned to Shift'}
                     </span>
                   </div>
@@ -297,18 +296,18 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
               targetReport={report}
               height="180px"
               zoom={15}
-              className="rounded-md border border-slate-200"
+              className="rounded-lg"
             />
           </div>
 
           {/* Audit History Log */}
           <div>
             <h5 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">Municipal Audit Trail</h5>
-            <div className="space-y-1.5 max-h-36 overflow-y-auto">
+            <div className="divide-y divide-slate-200 max-h-36 overflow-y-auto">
               {report.statusHistory.map((item) => (
                 <div
                   key={item.id}
-                  className="p-2 bg-slate-50 border border-slate-200 rounded text-xs flex items-center justify-between"
+                  className="py-2 first:pt-0 last:pb-0 text-xs flex items-center justify-between gap-3"
                 >
                   <div>
                     <span className="font-semibold text-slate-900">{item.status.replace(/_/g, ' ')}</span>
@@ -325,7 +324,7 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <div className="px-6 py-3 border-t border-slate-200 flex items-center justify-between">
           {report.status === 'SUBMITTED' && onCancelReport && (
             <button
               onClick={() => onCancelReport(report.id)}
@@ -337,7 +336,7 @@ export const ReportDetailsModal: React.FC<ReportDetailsModalProps> = ({
           <div className="ml-auto">
             <button
               onClick={onClose}
-              className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-md transition-colors cursor-pointer border border-slate-950"
+              className="px-3.5 py-1.5 bg-emerald-950 hover:bg-emerald-900 text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer"
             >
               Close Details
             </button>

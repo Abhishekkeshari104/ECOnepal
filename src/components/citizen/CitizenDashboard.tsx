@@ -11,6 +11,7 @@ import {
   RefreshCw,
   Trash2,
   Award,
+  ChevronRight,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
@@ -27,9 +28,9 @@ interface CitizenDashboardProps {
 const STATUS_BADGES: Record<ReportStatus, { bg: string; text: string; border: string; label: string }> = {
   SUBMITTED: { bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-300', label: 'Submitted' },
   UNDER_REVIEW: { bg: 'bg-amber-50', text: 'text-amber-900', border: 'border-amber-300', label: 'Under Review' },
-  VERIFIED: { bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-300', label: 'Verified' },
-  ASSIGNED: { bg: 'bg-indigo-50', text: 'text-indigo-800', border: 'border-indigo-300', label: 'Assigned to Ward' },
-  COLLECTOR_EN_ROUTE: { bg: 'bg-sky-50', text: 'text-sky-800', border: 'border-sky-300', label: 'Collector En Route' },
+  VERIFIED: { bg: 'bg-emerald-50', text: 'text-emerald-950', border: 'border-emerald-200', label: 'Verified' },
+  ASSIGNED: { bg: 'bg-emerald-50', text: 'text-emerald-950', border: 'border-emerald-200', label: 'Assigned to Ward' },
+  COLLECTOR_EN_ROUTE: { bg: 'bg-emerald-50', text: 'text-emerald-950', border: 'border-emerald-200', label: 'Collector En Route' },
   COLLECTED: { bg: 'bg-emerald-50', text: 'text-emerald-800', border: 'border-emerald-300', label: 'Collected' },
   VERIFIED_COMPLETED: { bg: 'bg-emerald-100', text: 'text-emerald-900', border: 'border-emerald-400', label: 'Verified & Cleaned' },
   REJECTED: { bg: 'bg-rose-50', text: 'text-rose-800', border: 'border-rose-300', label: 'Rejected' },
@@ -78,16 +79,16 @@ export const CitizenDashboard: React.FC<CitizenDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Compact Operational Dashboard Header (Prompt Section 5 & 7) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-white border border-slate-200 p-5 sm:p-6">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
-              Ward {user?.wardNumber || 1} • Kathmandu
-            </span>
-            <span className="text-xs text-slate-500 font-medium">Sanitation Operations</span>
+          <div className="flex items-center gap-2 mb-2 text-sm text-emerald-950">
+            <MapPin className="w-4 h-4 shrink-0" />
+            <span className="font-semibold">Ward {user?.wardNumber || 1} · Kalaiya, Bara</span>
+            <span className="text-slate-300">|</span>
+            <span className="text-slate-600">Sanitation operations</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Dashboard</h1>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">Clean Kalaiya starts here</h1>
+          <p className="text-sm text-slate-600 mt-1 max-w-xl">
             {(() => {
               const hour = new Date().getHours();
               const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
@@ -101,17 +102,17 @@ export const CitizenDashboard: React.FC<CitizenDashboardProps> = ({
           <button
             id="citizen-report-cta"
             onClick={onOpenReportModal}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-800 hover:bg-emerald-900 active:bg-emerald-950 text-white text-xs font-semibold rounded-md shadow-xs transition-colors cursor-pointer border border-emerald-900"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-950 hover:bg-emerald-900 active:bg-emerald-950 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-emerald-100" />
+            <Plus className="w-4 h-4" />
             <span>Report Waste</span>
           </button>
 
           <button
             onClick={onOpenRewardsModal}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-medium rounded-md shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-white hover:bg-slate-50 text-emerald-950 border border-slate-300 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
           >
-            <Award className="w-3.5 h-3.5 text-amber-600" />
+            <Award className="w-3.5 h-3.5 text-amber-200" />
             <span>{user?.rewardPoints || 0} Eco Points</span>
           </button>
         </div>
@@ -119,25 +120,25 @@ export const CitizenDashboard: React.FC<CitizenDashboardProps> = ({
 
       {/* Realistic Operational Statistics (Prompt Section 6) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-xs">
+        <div className="civic-card-interactive bg-white p-4 rounded-2xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500 block">My Reports</span>
           <p className="text-2xl font-bold font-mono text-slate-900 mt-1">{stats.total}</p>
-          <span className="text-[11px] text-slate-500 mt-0.5 block">Total submitted</span>
+          <span className="text-[11px] text-slate-500 mt-0.5 block">Total submitted in Kalaiya</span>
         </div>
 
-        <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-xs">
+        <div className="civic-card-interactive bg-white p-4 rounded-2xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500 block">In Progress</span>
           <p className="text-2xl font-bold font-mono text-amber-700 mt-1">{stats.active}</p>
           <span className="text-[11px] text-slate-500 mt-0.5 block">Under review or dispatched</span>
         </div>
 
-        <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-xs">
+        <div className="civic-card-interactive bg-white p-4 rounded-2xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500 block">Completed</span>
           <p className="text-2xl font-bold font-mono text-emerald-800 mt-1">{stats.completed}</p>
           <span className="text-[11px] text-slate-500 mt-0.5 block">Cleaned & verified</span>
         </div>
 
-        <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-xs">
+        <div className="civic-card-interactive bg-white p-4 rounded-2xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500 block">Eco Points</span>
           <p className="text-2xl font-bold font-mono text-slate-900 mt-1">{user?.rewardPoints || 0}</p>
           <button
@@ -151,19 +152,17 @@ export const CitizenDashboard: React.FC<CitizenDashboardProps> = ({
 
       {/* Reports Overview Map */}
       {reports.length > 0 && (
-        <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-xs space-y-3">
+        <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Geospatial Waste Locations
               </h2>
               <p className="text-[11px] text-slate-500">
-                Interactive mapping of all submitted coordinates in the Kathmandu Valley
+                Explore waste reports across Kalaiya, Bara
               </p>
             </div>
-            <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-              {reports.length} Location Pins
-            </span>
+            <span className="text-xs text-slate-600">{reports.length} reports</span>
           </div>
 
           <LeafletMap
@@ -171,15 +170,15 @@ export const CitizenDashboard: React.FC<CitizenDashboardProps> = ({
             onReportClick={(rep) => onSelectReport(rep)}
             height="260px"
             zoom={13}
-            className="rounded-md border border-slate-200 overflow-hidden"
+            className="rounded-lg overflow-hidden"
           />
         </div>
       )}
 
       {/* Reports Section with Filter Bar */}
-      <div className="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
         {/* Section Filter Header */}
-        <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
+        <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-slate-900">Incident Reports & Tracking</h2>
             <p className="text-xs text-slate-500">
@@ -223,13 +222,13 @@ export const CitizenDashboard: React.FC<CitizenDashboardProps> = ({
               className="p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-200 rounded-md transition-colors cursor-pointer border border-transparent hover:border-slate-300"
               title="Refresh reports"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className="w-4 h-4" />
             </button>
           </div>
         </div>
 
         {/* Reports List */}
-        <div className="p-4">
+        <div className="px-4">
           {loading ? (
             <div className="py-12 text-center text-xs text-slate-500 font-medium">Loading reports...</div>
           ) : reports.length === 0 ? (
@@ -249,77 +248,54 @@ export const CitizenDashboard: React.FC<CitizenDashboardProps> = ({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="divide-y divide-slate-200">
               {reports.map((report) => {
                 const badge = STATUS_BADGES[report.status] || STATUS_BADGES.SUBMITTED;
 
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={report.id}
                     onClick={() => onSelectReport(report)}
-                    className="group bg-white border border-slate-200 hover:border-emerald-700 rounded-lg overflow-hidden shadow-xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between"
+                    className="group w-full flex items-center gap-4 py-4 text-left hover:bg-slate-50 transition-colors cursor-pointer"
                   >
-                    {/* Image Thumbnail */}
-                    <div className="aspect-video w-full bg-slate-900 relative overflow-hidden">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-slate-100 overflow-hidden">
                       <img
                         src={report.imageUrl}
                         alt={report.wasteCategory}
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-900/90 text-white border border-slate-700">
-                          {report.wasteCategory}
-                        </span>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-600 text-white">
-                          {report.urgency}
-                        </span>
-                      </div>
+                    </div>
 
-                      <div className="absolute bottom-2 right-2">
-                        <span
-                          className={`text-[11px] font-semibold px-2 py-0.5 rounded border shadow-xs ${badge.bg} ${badge.text} ${badge.border}`}
-                        >
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="text-sm font-semibold text-slate-900">{report.wasteCategory}</span>
+                        <span className="text-xs font-mono text-slate-500">{report.reportCode}</span>
+                        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${badge.bg} ${badge.text} ${badge.border}`}>
                           {badge.label}
                         </span>
                       </div>
-                    </div>
-
-                    {/* Report Information */}
-                    <div className="p-4 space-y-2 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold text-emerald-800">
-                          {report.reportCode}
-                        </span>
-                        <span className="text-[11px] text-slate-500 font-mono">
-                          {new Date(report.createdAt).toLocaleDateString()}
-                        </span>
-                      </div>
-
-                      <p className="text-xs text-slate-700 line-clamp-2 leading-relaxed font-normal">
+                      <p className="text-xs text-slate-700 line-clamp-1 sm:line-clamp-2 leading-relaxed font-normal">
                         {report.description}
                       </p>
-
-                      <div className="flex items-start gap-1 text-[11px] text-slate-600 pt-1">
-                        <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
-                        <span className="truncate">{report.location.address}</span>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
+                        <span className="inline-flex items-center gap-1.5 truncate">
+                          <MapPin className="w-4 h-4 text-emerald-950 shrink-0" />
+                          {report.location.address}
+                        </span>
+                        <span>{report.urgency} priority</span>
+                        <span>{new Date(report.createdAt).toLocaleDateString()}</span>
                       </div>
                     </div>
-
-                    {/* Card Footer */}
-                    <div className="px-4 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
-                      {report.assignedCollectorName ? (
-                        <span className="text-[11px] text-blue-800 font-semibold truncate">
-                          Collector: {report.assignedCollectorName.split(' ')[0]}
-                        </span>
-                      ) : (
-                        <span className="text-[11px] text-slate-500">Awaiting municipal dispatch</span>
-                      )}
-
-                      <span className="text-emerald-800 font-semibold inline-flex items-center gap-1">
-                        Inspect Details ›
+                    <div className="hidden sm:flex shrink-0 items-center gap-2 text-xs text-slate-600">
+                      <span className="max-w-32 truncate">
+                        {report.assignedCollectorName
+                          ? `Collector: ${report.assignedCollectorName.split(' ')[0]}`
+                          : 'Awaiting dispatch'}
                       </span>
+                      <ChevronRight className="w-4 h-4 text-emerald-950" />
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>

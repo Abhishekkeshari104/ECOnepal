@@ -62,7 +62,7 @@ export interface StatusHistoryEntry {
 
 export interface WasteReport {
   id: string;
-  reportCode: string; // e.g. "ECO-KTM-2026-001"
+  reportCode: string; // e.g. "ECO-KAL-2026-001"
   citizenId: string;
   citizenName: string;
   citizenEmail: string;

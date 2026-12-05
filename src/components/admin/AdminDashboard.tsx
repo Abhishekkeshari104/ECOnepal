@@ -15,6 +15,8 @@ import {
   Sliders,
   TrendingUp,
   Award,
+  Phone,
+  Star,
 } from 'lucide-react';
 import { api } from '../../services/api';
 import { WasteReport, AdminAnalyticsData, CollectorProfile, ReportStatus } from '../../types';
@@ -28,9 +30,9 @@ interface AdminDashboardProps {
 const STATUS_BADGES: Record<ReportStatus, { bg: string; text: string; border: string; label: string }> = {
   SUBMITTED: { bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-300', label: 'Submitted' },
   UNDER_REVIEW: { bg: 'bg-amber-50', text: 'text-amber-900', border: 'border-amber-300', label: 'Under Review' },
-  VERIFIED: { bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-300', label: 'Verified' },
-  ASSIGNED: { bg: 'bg-indigo-50', text: 'text-indigo-800', border: 'border-indigo-300', label: 'Assigned' },
-  COLLECTOR_EN_ROUTE: { bg: 'bg-sky-50', text: 'text-sky-800', border: 'border-sky-300', label: 'En Route' },
+  VERIFIED: { bg: 'bg-emerald-50', text: 'text-emerald-950', border: 'border-emerald-200', label: 'Verified' },
+  ASSIGNED: { bg: 'bg-emerald-50', text: 'text-emerald-950', border: 'border-emerald-200', label: 'Assigned' },
+  COLLECTOR_EN_ROUTE: { bg: 'bg-emerald-50', text: 'text-emerald-950', border: 'border-emerald-200', label: 'En Route' },
   COLLECTED: { bg: 'bg-emerald-50', text: 'text-emerald-800', border: 'border-emerald-300', label: 'Collected' },
   VERIFIED_COMPLETED: { bg: 'bg-emerald-100', text: 'text-emerald-900', border: 'border-emerald-400', label: 'Completed' },
   REJECTED: { bg: 'bg-rose-50', text: 'text-rose-800', border: 'border-rose-300', label: 'Rejected' },
@@ -127,32 +129,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
   return (
     <div className="space-y-6">
       {/* Municipal Operations Console Header (Prompt Section 10) */}
-      <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs">
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-white font-mono">
-                Municipal Operations
-              </span>
-              <span className="text-xs px-2 py-0.5 rounded font-medium bg-slate-100 text-slate-700 border border-slate-300">
-                Today • {new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
-              </span>
-            </div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
+            <p className="text-xs font-semibold text-emerald-950 mb-2">
+              Kalaiya Sub-Metropolitan City · {new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
+            </p>
+            <h1 className="text-xl font-bold tracking-tight text-slate-950">
               Solid Waste Dispatch & Municipal Command
             </h1>
-            <p className="text-xs text-slate-600 mt-0.5">
-              Kathmandu Metropolitan City • Solid Waste Management Department
+            <p className="text-xs text-slate-600 mt-1">
+              Bara District, Madhesh Province
             </p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={fetchAdminData}
-              className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold rounded-md border border-slate-300 transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+              className="px-3 py-2 bg-emerald-950 hover:bg-emerald-900 text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-              <span>Refresh Desk</span>
+              <RefreshCw className="w-4 h-4" />
+              <span>{loading ? 'Refreshing…' : 'Refresh Desk'}</span>
             </button>
           </div>
         </div>
@@ -160,31 +157,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
 
       {/* Municipal KPI Stats Grid (Prompt Section 10) */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500 block">Total Reports</span>
           <p className="text-2xl font-bold font-mono text-slate-900 mt-1">{overview.totalReports}</p>
-          <span className="text-[11px] text-slate-500 mt-0.5 block">Logged valley-wide</span>
+          <span className="text-[11px] text-slate-500 mt-0.5 block">Logged across Kalaiya</span>
         </div>
 
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500 block">Pending Verification</span>
           <p className="text-2xl font-bold font-mono text-amber-700 mt-1">{overview.pendingReports}</p>
           <span className="text-[11px] text-amber-700 mt-0.5 block">Requires validation</span>
         </div>
 
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500 block">Assigned</span>
-          <p className="text-2xl font-bold font-mono text-blue-700 mt-1">{overview.assignedReports}</p>
-          <span className="text-[11px] text-blue-700 mt-0.5 block">Queued for pickup</span>
+          <p className="text-2xl font-bold font-mono text-emerald-950 mt-1">{overview.assignedReports}</p>
+          <span className="text-[11px] text-slate-600 mt-0.5 block">Queued for pickup</span>
         </div>
 
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500 block">In Progress</span>
-          <p className="text-2xl font-bold font-mono text-indigo-700 mt-1">{overview.inProgressReports}</p>
-          <span className="text-[11px] text-indigo-700 mt-0.5 block">Vehicles en route</span>
+          <p className="text-2xl font-bold font-mono text-emerald-950 mt-1">{overview.inProgressReports}</p>
+          <span className="text-[11px] text-slate-600 mt-0.5 block">Vehicles en route</span>
         </div>
 
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500 block">Completed</span>
           <p className="text-2xl font-bold font-mono text-emerald-800 mt-1">{overview.completedPickups}</p>
           <span className="text-[11px] text-emerald-800 mt-0.5 block">Verified photo proof</span>
@@ -192,14 +189,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
       </div>
 
       {/* Main Admin Navigation Tabs */}
-      <div className="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
-        <div className="p-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <div className="p-3 border-b border-slate-200 flex items-center justify-between gap-2 overflow-x-auto">
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab('REPORTS')}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border ${
                 activeTab === 'REPORTS'
-                  ? 'bg-emerald-800 text-white border-emerald-900 shadow-xs'
+                  ? 'bg-emerald-950 text-white border-emerald-950'
                   : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
               }`}
             >
@@ -214,7 +211,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
               onClick={() => setActiveTab('MAP')}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border ${
                 activeTab === 'MAP'
-                  ? 'bg-slate-900 text-white border-slate-950 shadow-xs'
+                  ? 'bg-emerald-950 text-white border-emerald-950'
                   : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
               }`}
             >
@@ -226,7 +223,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
               onClick={() => setActiveTab('COLLECTORS')}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border ${
                 activeTab === 'COLLECTORS'
-                  ? 'bg-blue-700 text-white border-blue-800 shadow-xs'
+                  ? 'bg-emerald-950 text-white border-emerald-950'
                   : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
               }`}
             >
@@ -238,7 +235,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
               onClick={() => setActiveTab('SETTINGS')}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border ${
                 activeTab === 'SETTINGS'
-                  ? 'bg-amber-700 text-white border-amber-800 shadow-xs'
+                  ? 'bg-emerald-950 text-white border-emerald-950'
                   : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
               }`}
             >
@@ -252,7 +249,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
         {activeTab === 'REPORTS' && (
           <div className="p-4 space-y-4">
             {/* Filter & Search Bar */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-50 p-3 rounded-md border border-slate-200">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200">
               <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-sm">
                 <input
                   type="text"
@@ -300,12 +297,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
                   className="px-2.5 py-1.5 bg-white border border-slate-300 rounded-md focus:ring-1 focus:ring-emerald-700 focus:outline-hidden font-medium text-slate-800"
                 >
                   <option value="ALL">All Wards</option>
-                  <option value="1">Ward 1 (Naxal)</option>
-                  <option value="2">Ward 2 (Lazimpat)</option>
-                  <option value="3">Ward 3 (Maharajgunj)</option>
-                  <option value="4">Ward 4 (Baluwatar)</option>
-                  <option value="16">Ward 16 (Balaju)</option>
-                  <option value="32">Ward 32 (Koteshwor)</option>
+                  <option value="1">Ward 1</option>
+                  <option value="2">Ward 2</option>
+                  <option value="3">Ward 3</option>
+                  <option value="4">Ward 4</option>
                 </select>
               </div>
             </div>
@@ -371,14 +366,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
                           </td>
                           <td className="py-3 px-3">
                             <span
-                              className={`inline-block px-2 py-0.5 rounded text-[10px] font-semibold border shadow-2xs ${badge.bg} ${badge.text} ${badge.border}`}
+                              className={`inline-block px-2 py-0.5 rounded text-[10px] font-semibold border ${badge.bg} ${badge.text} ${badge.border}`}
                             >
                               {badge.label}
                             </span>
                           </td>
                           <td className="py-3 px-3">
                             {rep.assignedCollectorName ? (
-                              <span className="font-semibold text-blue-800">
+                              <span className="font-semibold text-emerald-950">
                                 {rep.assignedCollectorName}
                               </span>
                             ) : (
@@ -398,7 +393,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
                               {canVerifyOrAssign && (
                                 <button
                                   onClick={() => setSelectedReportForAction(rep)}
-                                  className="px-2.5 py-1 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-[11px] rounded-md shadow-2xs transition-colors flex items-center gap-1 cursor-pointer border border-emerald-950"
+                                  className="px-2.5 py-1 bg-emerald-950 hover:bg-emerald-900 text-white font-semibold text-[11px] rounded-md transition-colors flex items-center gap-1 cursor-pointer"
                                 >
                                   <Truck className="w-3 h-3" />
                                   <span>Dispatch</span>
@@ -422,11 +417,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
             <div className="flex items-center justify-between">
               <div>
                 <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-                  Kathmandu Solid Waste Fleet & Incident Map
+                  Kalaiya Solid Waste Fleet & Incident Map
                 </h4>
                 <p className="text-xs text-slate-500">
                   Showing active waste incident pins (colored by status) and deployed municipal collection
-                  vehicles (🚛)
+                  vehicles
                 </p>
               </div>
 
@@ -435,10 +430,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Submitted
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-500" /> Verified
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-950" /> Verified
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-full bg-purple-500" /> Assigned
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-700" /> Assigned
                 </span>
                 <span className="flex items-center gap-1">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" /> Completed
@@ -459,47 +454,43 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
         {/* Tab 3: Collector Fleet List */}
         {activeTab === 'COLLECTORS' && (
           <div className="p-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="divide-y divide-slate-200">
               {(analytics?.collectors || []).map((col) => (
                 <div
                   key={col.id}
-                  className="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-3"
+                  className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
-                        <Truck className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-bold text-slate-900">{col.name}</h4>
-                        <p className="text-[11px] text-slate-500">📞 {col.phone}</p>
-                      </div>
+                  <div className="flex items-center gap-3 min-w-48">
+                    <Truck className="w-5 h-5 text-emerald-950 shrink-0" />
+                    <div>
+                      <h4 className="text-sm font-semibold text-slate-900">{col.name}</h4>
+                      <p className="text-xs text-slate-600 flex items-center gap-1.5 mt-1">
+                        <Phone className="w-4 h-4" /> {col.phone}
+                      </p>
                     </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1 text-xs text-slate-600">
+                    <p>Vehicle <strong className="block mt-1 text-slate-900">{col.vehicleNumber}</strong></p>
+                    <p>Type <strong className="block mt-1 text-slate-900">{col.vehicleType}</strong></p>
+                    <p>Zone <strong className="block mt-1 text-slate-900">{col.assignedZone} · Ward {col.wardNumber}</strong></p>
+                    <p>Completed <strong className="block mt-1 text-slate-900">{col.completedPickupsCount}</strong></p>
+                  </div>
+
+                  <div className="flex items-center gap-3 sm:min-w-32 sm:justify-end">
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      className={`text-xs font-semibold ${
                         col.status === 'AVAILABLE'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'text-emerald-950'
                           : col.status === 'ON_DUTY'
-                          ? 'bg-blue-100 text-blue-800'
-                          : 'bg-slate-100 text-slate-600'
+                          ? 'text-slate-900'
+                          : 'text-slate-600'
                       }`}
                     >
                       {col.status}
                     </span>
-                  </div>
-
-                  <div className="space-y-1 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                    <p>
-                      Vehicle: <strong>{col.vehicleNumber}</strong> ({col.vehicleType})
-                    </p>
-                    <p>
-                      Zone: <strong>{col.assignedZone}</strong> (Ward {col.wardNumber})
-                    </p>
-                    <p>
-                      Resolved Cleanups: <strong>{col.completedPickupsCount}</strong>
-                    </p>
-                    <p>
-                      Inspection Rating: <strong>⭐ {col.rating}/5.0</strong>
+                    <p className="text-xs text-slate-600 flex items-center gap-1">
+                      <Star className="w-4 h-4 text-emerald-950" /> {col.rating}/5
                     </p>
                   </div>
                 </div>
@@ -601,7 +592,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onSelectReport }
               <div className="pt-3">
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                  className="px-5 py-2.5 bg-emerald-950 hover:bg-emerald-900 text-white font-bold rounded-lg transition-colors cursor-pointer"
                 >
                   Save Municipal Settings
                 </button>

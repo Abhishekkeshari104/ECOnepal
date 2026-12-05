@@ -21,7 +21,7 @@ export const AVAILABLE_REWARDS_CATALOG: AvailableRewardItem[] = [
     title: '15% Municipal Property Sanitation Tax Discount',
     pointsRequired: 150,
     category: 'TAX_REBATE',
-    partnerName: 'Kathmandu Metropolitan City Revenue Dept',
+    partnerName: 'Kalaiya Sub-Metropolitan City',
     description: 'Official tax discount certificate on annual municipal property sanitation levy.',
     badge: 'Municipal Verified',
   },
@@ -45,11 +45,11 @@ export const AVAILABLE_REWARDS_CATALOG: AvailableRewardItem[] = [
   },
   {
     id: 'rew_item_4',
-    title: 'Kathmandu Green Citizen Tree Planting Certificate',
+    title: 'Kalaiya Green Citizen Tree Planting Certificate',
     pointsRequired: 40,
     category: 'COMMUNITY',
     partnerName: 'Nepal Forest & Environment Department',
-    description: 'A native sapling planted along Ring Road Green Corridor in your honor.',
+    description: 'A native sapling planted in Kalaiya in your honor.',
     badge: 'Environmental Pioneer',
   },
 ];

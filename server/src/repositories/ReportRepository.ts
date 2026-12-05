@@ -16,11 +16,13 @@ export class ReportRepository implements IReportRepository {
     const now = new Date().toISOString();
     this.counter += 1;
     const year = new Date().getFullYear();
-    const cityCode = reportData.location.municipality.toLowerCase().includes('lalitpur')
+    const cityCode = reportData.location.municipality.toLowerCase().includes('kalaiya')
+      ? 'KAL'
+      : reportData.location.municipality.toLowerCase().includes('lalitpur')
       ? 'LAL'
       : reportData.location.municipality.toLowerCase().includes('bhaktapur')
       ? 'BKT'
-      : 'KTM';
+      : 'KAL';
     const reportCode = `ECO-${cityCode}-${year}-${String(this.counter).padStart(3, '0')}`;
     const id = `rep_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
 

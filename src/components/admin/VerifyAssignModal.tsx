@@ -97,16 +97,16 @@ export const VerifyAssignModal: React.FC<VerifyAssignModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
       <div
         id="verify-assign-modal"
-        className="relative w-full max-w-xl bg-white rounded-lg shadow-xl overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-xl bg-white rounded-2xl overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-emerald-950 text-white flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold">Municipal Verification & Dispatch</h3>
-            <p className="text-xs text-emerald-200 font-mono mt-0.5">
+            <p className="text-xs text-emerald-100 font-mono mt-1">
               Case Code: {report.reportCode} • Ward {report.location.wardNumber || '1'}, {report.location.municipality}
             </p>
           </div>
@@ -119,12 +119,12 @@ export const VerifyAssignModal: React.FC<VerifyAssignModalProps> = ({
         </div>
 
         {/* Action Toggle */}
-        <div className="px-6 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2 text-xs font-semibold">
+        <div className="px-6 py-2.5 border-b border-slate-200 flex items-center gap-2 text-xs font-semibold">
           <button
             onClick={() => setActiveAction('VERIFY_ASSIGN')}
             className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer border ${
               activeAction === 'VERIFY_ASSIGN'
-                ? 'bg-emerald-800 text-white border-emerald-900 shadow-xs'
+                ? 'bg-emerald-950 text-white border-emerald-950'
                 : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
             }`}
           >
@@ -135,7 +135,7 @@ export const VerifyAssignModal: React.FC<VerifyAssignModalProps> = ({
             onClick={() => setActiveAction('REJECT')}
             className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer border ${
               activeAction === 'REJECT'
-                ? 'bg-rose-700 text-white border-rose-800 shadow-xs'
+                ? 'bg-rose-700 text-white border-rose-800'
                 : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
             }`}
           >
@@ -153,8 +153,8 @@ export const VerifyAssignModal: React.FC<VerifyAssignModalProps> = ({
         {/* Modal Body */}
         <div className="p-6 overflow-y-auto space-y-4 flex-1 text-xs">
           {/* Quick Incident Card */}
-          <div className="grid grid-cols-3 gap-3 bg-slate-50 p-3 rounded-md border border-slate-200">
-            <div className="aspect-video rounded overflow-hidden border border-slate-200 bg-slate-900">
+          <div className="grid grid-cols-3 gap-3 pb-4 border-b border-slate-200">
+            <div className="aspect-video rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
               <img src={report.imageUrl} alt="Incident" className="w-full h-full object-cover" />
             </div>
             <div className="col-span-2 space-y-1">
@@ -222,8 +222,8 @@ export const VerifyAssignModal: React.FC<VerifyAssignModalProps> = ({
                 />
               </div>
 
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-md text-emerald-900 flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
+              <div className="pt-3 border-t border-slate-200 text-slate-700 flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-950 shrink-0 mt-0.5" />
                 <p className="text-[11px] leading-relaxed">
                   Upon dispatch, the report status moves to <strong>ASSIGNED</strong>. The collector will receive an active waypoint on their route map.
                 </p>
@@ -244,7 +244,7 @@ export const VerifyAssignModal: React.FC<VerifyAssignModalProps> = ({
                 />
               </div>
 
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-md text-rose-900 flex items-start gap-2">
+              <div className="pt-3 border-t border-rose-200 text-rose-900 flex items-start gap-2">
                 <XCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
                 <p className="text-[11px] leading-relaxed">
                   Rejecting will close this report as <strong>REJECTED</strong> and notify the citizen with the official municipal justification.
@@ -255,7 +255,7 @@ export const VerifyAssignModal: React.FC<VerifyAssignModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <div className="px-6 py-3 border-t border-slate-200 flex items-center justify-between">
           <button
             type="button"
             onClick={onClose}
@@ -269,7 +269,7 @@ export const VerifyAssignModal: React.FC<VerifyAssignModalProps> = ({
               type="button"
               disabled={isSubmitting}
               onClick={handleVerifyAndAssign}
-              className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 disabled:opacity-50 text-white font-semibold text-xs rounded-md shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer border border-emerald-950"
+              className="px-4 py-2 bg-emerald-950 hover:bg-emerald-900 disabled:opacity-50 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Truck className="w-4 h-4" />
               <span>{isSubmitting ? 'Dispatching...' : 'Verify & Dispatch Collector'}</span>
@@ -279,7 +279,7 @@ export const VerifyAssignModal: React.FC<VerifyAssignModalProps> = ({
               type="button"
               disabled={isSubmitting}
               onClick={handleReject}
-              className="px-4 py-2 bg-rose-700 hover:bg-rose-800 disabled:opacity-50 text-white font-semibold text-xs rounded-md shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer border border-rose-900"
+              className="px-4 py-2 bg-rose-700 hover:bg-rose-800 disabled:opacity-50 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer border border-rose-900"
             >
               <XCircle className="w-4 h-4" />
               <span>{isSubmitting ? 'Rejecting...' : 'Confirm Rejection'}</span>

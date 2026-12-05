@@ -48,7 +48,7 @@ export class AuthService {
       phone: data.phone?.trim() || '+977-9800000000',
       role,
       wardNumber: data.wardNumber || 3,
-      municipality: data.municipality || 'Kathmandu Metropolitan City',
+      municipality: data.municipality || 'Kalaiya Sub-Metropolitan City',
       rewardPoints: 10, // Initial 10 welcome Eco Points
       avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name)}`,
     });
@@ -107,7 +107,7 @@ export class AuthService {
           role: 'CITIZEN',
           avatarUrl: googleData.avatarUrl || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(googleData.name)}`,
           wardNumber: 3,
-          municipality: 'Kathmandu Metropolitan City',
+          municipality: 'Kalaiya Sub-Metropolitan City',
           rewardPoints: 20, // 20 welcome points for digital civic sign-in
         });
       }

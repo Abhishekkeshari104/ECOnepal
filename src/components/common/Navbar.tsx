@@ -14,6 +14,7 @@ import {
   Settings as SettingsIcon,
   Layers,
   CheckCircle2,
+  Leaf,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
@@ -76,20 +77,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-4">
+        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
           {/* Left: Brand Identity */}
-          <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-md bg-emerald-800 text-white flex items-center justify-center font-bold text-sm shrink-0 border border-emerald-900">
-                🇳🇵
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1 sm:gap-2.5">
+              <div className="w-10 h-10 rounded-lg bg-emerald-950 text-white flex items-center justify-center shrink-0">
+                <Leaf className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-base font-bold tracking-tight text-slate-900">
+                  <span className="whitespace-nowrap text-base font-bold tracking-tight text-slate-900">
                     ECO <span className="text-emerald-800">NEPAL</span>
                   </span>
-                  <span className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded">
-                    Ward {user?.wardNumber || 1}
+                  <span className="hidden sm:inline-block whitespace-nowrap px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded">
+                    Ward {user?.wardNumber || 1} · Kalaiya
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-500 font-normal leading-none hidden sm:block mt-0.5">
@@ -130,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                   >
-                    Valley Map
+                    Local Map
                   </button>
                   <button
                     onClick={() => onOpenRewardsModal && onOpenRewardsModal()}
@@ -147,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => onSelectTab && onSelectTab('PENDING')}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                       activeTab === 'PENDING' || !activeTab
-                        ? 'text-blue-900 font-semibold bg-blue-50'
+                        ? 'text-emerald-950 font-semibold bg-emerald-50'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                   >
@@ -157,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => onSelectTab && onSelectTab('IN_PROGRESS')}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                       activeTab === 'IN_PROGRESS'
-                        ? 'text-blue-900 font-semibold bg-blue-50'
+                        ? 'text-emerald-950 font-semibold bg-emerald-50'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                   >
@@ -167,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => onSelectTab && onSelectTab('COMPLETED')}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                       activeTab === 'COMPLETED'
-                        ? 'text-blue-900 font-semibold bg-blue-50'
+                        ? 'text-emerald-950 font-semibold bg-emerald-50'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                   >
@@ -177,7 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => onSelectTab && onSelectTab('MAP')}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                       activeTab === 'MAP'
-                        ? 'text-blue-900 font-semibold bg-blue-50'
+                        ? 'text-emerald-950 font-semibold bg-emerald-50'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                   >
@@ -240,7 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 id="navbar-report-waste-btn"
                 onClick={onOpenReportModal}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold rounded-md shadow-xs transition-colors border border-emerald-900 cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-950 hover:bg-emerald-900 text-white text-xs font-semibold rounded-md transition-colors border border-emerald-950 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Report Waste</span>
@@ -258,7 +259,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-700 text-[10px] font-bold text-white shadow-xs">
+                  <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-950 text-[10px] font-bold text-white">
                     {unreadCount}
                   </span>
                 )}
@@ -267,7 +268,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {showNotifs && (
                 <div
                   id="notifications-popover"
-                  className="absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-lg shadow-lg py-2 z-50 animate-in fade-in"
+                  className="absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-lg py-2 z-50"
                 >
                   <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between">
                     <div>
@@ -322,17 +323,24 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 id="navbar-role-switcher-btn"
                 onClick={() => setShowRoleMenu(!showRoleMenu)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-300 rounded-md text-xs text-slate-700 transition-colors cursor-pointer"
+                className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-300 rounded-md text-xs text-slate-700 transition-colors cursor-pointer"
               >
+                {role === 'CITIZEN' ? (
+                  <UserIcon className="w-4 h-4 text-slate-600 sm:hidden" />
+                ) : role === 'COLLECTOR' ? (
+                  <Truck className="w-4 h-4 text-slate-600 sm:hidden" />
+                ) : (
+                  <Shield className="w-4 h-4 text-slate-600 sm:hidden" />
+                )}
                 <span className="text-[11px] text-slate-500 hidden sm:inline">Role:</span>
-                <span className="font-semibold text-slate-800">{getRoleLabel(role)}</span>
+                <span className="hidden sm:inline font-semibold text-slate-800">{getRoleLabel(role)}</span>
                 <ChevronDown className="w-3 h-3 text-slate-500" />
               </button>
 
               {showRoleMenu && (
                 <div
                   id="navbar-role-dropdown"
-                  className="absolute right-0 mt-2 w-60 bg-white border border-slate-200 rounded-lg shadow-lg py-1.5 z-50 animate-in fade-in text-xs"
+                  className="absolute right-0 mt-2 w-60 bg-white border border-slate-200 rounded-lg py-1.5 z-50 text-xs"
                 >
                   <div className="px-3 py-1.5 border-b border-slate-100">
                     <p className="font-semibold text-slate-800">Switch Role</p>
@@ -365,17 +373,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setShowRoleMenu(false);
                       }}
                       className={`w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-slate-50 cursor-pointer ${
-                        role === 'COLLECTOR' ? 'bg-blue-50 text-blue-950 font-semibold' : 'text-slate-700'
+                        role === 'COLLECTOR' ? 'bg-emerald-50 text-emerald-950 font-semibold' : 'text-slate-700'
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <Truck className="w-3.5 h-3.5 text-blue-600" />
+                        <Truck className="w-4 h-4 text-emerald-950" />
                         <div>
                           <p>Field Collector</p>
                           <p className="text-[10px] text-slate-500">Pickup task queue</p>
                         </div>
                       </div>
-                      {role === 'COLLECTOR' && <span className="text-blue-800 text-xs">✓</span>}
+                      {role === 'COLLECTOR' && <CheckCircle2 className="w-4 h-4 text-emerald-950" />}
                     </button>
 
                     <button
@@ -423,18 +431,18 @@ export const Navbar: React.FC<NavbarProps> = ({
               {showProfileMenu && (
                 <div
                   id="navbar-profile-dropdown"
-                  className="absolute right-0 mt-2 w-64 bg-white border border-slate-200 rounded-lg shadow-lg py-2 z-50 animate-in fade-in text-xs"
+                  className="absolute right-0 mt-2 w-64 bg-white border border-slate-200 rounded-lg py-2 z-50 text-xs"
                 >
                   {/* Profile Header */}
                   <div className="px-4 py-2.5 border-b border-slate-100">
                     <p className="font-semibold text-slate-900 leading-tight">{user?.name || 'User'}</p>
-                    <p className="text-[11px] text-slate-500 truncate mt-0.5">{user?.email || 'user@kathmandu.gov.np'}</p>
+                    <p className="text-[11px] text-slate-500 truncate mt-0.5">{user?.email || 'citizen@econepal.org'}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                         {getRoleLabel(role)}
                       </span>
                       <span className="text-[11px] text-slate-500">
-                        Ward {user?.wardNumber || 1}, {user?.municipality?.split(' ')[0] || 'Kathmandu'}
+                        Ward {user?.wardNumber || 1}, {user?.municipality?.split(' ')[0] || 'Kalaiya'}
                       </span>
                     </div>
                   </div>

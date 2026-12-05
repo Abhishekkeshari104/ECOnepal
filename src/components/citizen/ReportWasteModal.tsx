@@ -5,6 +5,7 @@ import {
   MapPin,
   FileText,
   CheckCircle2,
+  Check,
   AlertTriangle,
   UploadCloud,
   Navigation,
@@ -67,12 +68,12 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
     municipality: string;
     landmark?: string;
   }>({
-    latitude: 27.7172,
-    longitude: 85.324,
-    address: 'Near Nagpokhari Lane, Naxal, Ward 1',
+    latitude: 27.0304,
+    longitude: 84.9065,
+    address: 'Kalaiya Bazaar, Ward 1',
     wardNumber: 1,
-    municipality: 'Kathmandu Metropolitan City',
-    landmark: 'Behind North Gate',
+    municipality: 'Kalaiya Sub-Metropolitan City',
+    landmark: '',
   });
   const [wasteCategory, setWasteCategory] = useState<WasteCategoryType>('Plastic');
   const [urgency, setUrgency] = useState<UrgencyLevel>('MEDIUM');
@@ -123,12 +124,12 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
       },
       (err) => {
         console.warn(err);
-        // Fallback to Kathmandu Ward coordinate
+        // Fallback to Kalaiya, Bara
         setLocation((prev) => ({
           ...prev,
-          latitude: 27.7182,
-          longitude: 85.3255,
-          address: 'Kathmandu Metropolitan City, Ward 3',
+          latitude: 27.0304,
+          longitude: 84.9065,
+          address: 'Kalaiya Sub-Metropolitan City, Ward 1',
         }));
       }
     );
@@ -168,16 +169,16 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
       <div
         id="report-waste-wizard"
-        className="relative w-full max-w-2xl bg-white rounded-lg shadow-xl overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-2xl bg-white rounded-2xl overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]"
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-emerald-950 text-white flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold tracking-tight">Citizen Waste Incident Report</h3>
-            <p className="text-xs text-emerald-200 mt-0.5">
+            <p className="text-xs text-emerald-100 mt-1">
               Submit verified solid waste alerts directly to your Municipal Sanitation Office
             </p>
           </div>
@@ -191,7 +192,7 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
 
         {/* Step Indicator */}
         {step < 5 && (
-          <div className="px-6 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
+          <div className="px-6 py-2.5 border-b border-slate-200 flex items-center justify-between text-xs">
             <div className="flex items-center gap-1 sm:gap-2">
               {[
                 { s: 1, label: 'Photo Evidence' },
@@ -203,13 +204,13 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                   <span
                     className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-[10px] ${
                       step === item.s
-                        ? 'bg-emerald-800 text-white shadow-xs'
+                        ? 'bg-emerald-950 text-white'
                         : step > item.s
                         ? 'bg-emerald-100 text-emerald-800 font-bold'
                         : 'bg-slate-200 text-slate-500'
                     }`}
                   >
-                    {step > item.s ? '✓' : item.s}
+                    {step > item.s ? <Check className="w-4 h-4" /> : item.s}
                   </span>
                   <span
                     className={`hidden sm:inline text-xs ${
@@ -253,13 +254,13 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                   <img src={photoUrl} alt="Waste evidence" className="w-full h-full object-cover" />
                   <button
                     onClick={() => setPhotoUrl('')}
-                    className="absolute top-3 right-3 bg-slate-900/80 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-md shadow-xs transition-colors cursor-pointer border border-white/20"
+                    className="absolute top-3 right-3 bg-slate-900/80 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-md transition-colors cursor-pointer border border-white/20"
                   >
                     Retake / Change Photo
                   </button>
                 </div>
               ) : (
-                <div className="border border-dashed border-slate-300 hover:border-emerald-700 rounded-lg p-6 text-center bg-slate-50 transition-colors">
+                <div className="border border-dashed border-slate-300 hover:border-emerald-950 rounded-lg p-6 text-center transition-colors">
                   <input
                     type="file"
                     id="waste-photo-input"
@@ -271,9 +272,7 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                     htmlFor="waste-photo-input"
                     className="flex flex-col items-center justify-center cursor-pointer"
                   >
-                    <div className="w-10 h-10 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-center mb-2.5">
-                      <Camera className="w-5 h-5" />
-                    </div>
+                    <Camera className="w-5 h-5 text-emerald-950 mb-2.5" />
                     <span className="text-xs font-semibold text-slate-800">
                       Click to take photo or choose file from device
                     </span>
@@ -296,12 +295,12 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                         key={idx}
                         type="button"
                         onClick={() => setPhotoUrl(sample.url)}
-                        className="p-1 border border-slate-200 rounded-md hover:border-emerald-700 text-left transition-all group cursor-pointer bg-white"
+                        className="text-left transition-colors group cursor-pointer"
                       >
                         <img
                           src={sample.url}
                           alt={sample.label}
-                          className="w-full h-16 object-cover rounded mb-1 group-hover:opacity-90"
+                          className="w-full h-16 object-cover rounded-lg mb-1 group-hover:opacity-90"
                         />
                         <p className="text-[10px] font-medium text-slate-700 truncate">{sample.label}</p>
                       </button>
@@ -325,7 +324,7 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                 <button
                   type="button"
                   onClick={detectGPSLocation}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-md text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-emerald-950 border border-slate-300 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Navigation className="w-3.5 h-3.5 text-emerald-800" />
                   <span>Detect GPS</span>
@@ -333,21 +332,20 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
               </div>
 
               {/* Interactive Leaflet Map Picker */}
-              <div className="rounded-md overflow-hidden border border-slate-200">
-                <LeafletMap
-                  selectableLocation={{ latitude: location.latitude, longitude: location.longitude }}
-                  onSelectLocation={(coords) => {
-                    setLocation((prev) => ({
-                      ...prev,
-                      latitude: coords.latitude,
-                      longitude: coords.longitude,
-                    }));
-                  }}
-                  isPickerMode={true}
-                  height="260px"
-                  zoom={15}
-                />
-              </div>
+              <LeafletMap
+                selectableLocation={{ latitude: location.latitude, longitude: location.longitude }}
+                onSelectLocation={(coords) => {
+                  setLocation((prev) => ({
+                    ...prev,
+                    latitude: coords.latitude,
+                    longitude: coords.longitude,
+                  }));
+                }}
+                isPickerMode={true}
+                height="260px"
+                zoom={15}
+                className="rounded-lg"
+              />
 
               {/* Address and Ward Details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -359,7 +357,7 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                     type="text"
                     value={location.address}
                     onChange={(e) => setLocation({ ...location, address: e.target.value })}
-                    placeholder="e.g. Near Saraswati Temple, Lazimpat"
+                    placeholder="e.g. Near Kalaiya Bazaar, Ward 1"
                     className="w-full text-xs px-3 py-2 border border-slate-300 rounded-md focus:ring-1 focus:ring-emerald-700 focus:outline-hidden font-medium text-slate-800"
                   />
                 </div>
@@ -375,7 +373,7 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                       }
                       className="text-xs px-2 py-2 border border-slate-300 rounded-md focus:ring-1 focus:ring-emerald-700 focus:outline-hidden font-medium text-slate-800"
                     >
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16, 22, 32].map((w) => (
+                      {Array.from({ length: 27 }, (_, index) => index + 1).map((w) => (
                         <option key={w} value={w}>
                           Ward {w}
                         </option>
@@ -386,10 +384,7 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                       onChange={(e) => setLocation({ ...location, municipality: e.target.value })}
                       className="text-xs px-2 py-2 border border-slate-300 rounded-md focus:ring-1 focus:ring-emerald-700 focus:outline-hidden font-medium text-slate-800 truncate"
                     >
-                      <option value="Kathmandu Metropolitan City">Kathmandu Metro</option>
-                      <option value="Lalitpur Metropolitan City">Lalitpur Metro</option>
-                      <option value="Bhaktapur Municipality">Bhaktapur</option>
-                      <option value="Pokhara Metropolitan City">Pokhara</option>
+                      <option value="Kalaiya Sub-Metropolitan City">Kalaiya Sub-Metropolitan City</option>
                     </select>
                   </div>
                 </div>
@@ -430,16 +425,16 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                       key={cat.name}
                       type="button"
                       onClick={() => setWasteCategory(cat.name)}
-                      className={`p-2.5 rounded-md border text-left transition-all cursor-pointer ${
+                      className={`p-2.5 border-b text-left transition-colors cursor-pointer ${
                         wasteCategory === cat.name
-                          ? 'border-emerald-800 bg-emerald-50/70 text-emerald-950 ring-1 ring-emerald-800 font-semibold shadow-2xs'
-                          : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
+                          ? 'border-emerald-950 text-emerald-950 font-semibold'
+                          : 'border-slate-200 hover:border-emerald-950 text-slate-700'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-xs font-semibold leading-tight text-slate-900">{cat.name}</span>
                         {wasteCategory === cat.name && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+                          <Check className="w-4 h-4 text-emerald-950" />
                         )}
                       </div>
                       <p className="text-[10px] text-slate-500 line-clamp-1">{cat.desc}</p>
@@ -469,8 +464,8 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Civic Incentive Scheme
                   </label>
-                  <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-md text-xs text-emerald-950 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-emerald-800 shrink-0" />
+                  <div className="text-xs text-slate-700 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-emerald-950 shrink-0" />
                     <span>
                       Earn <strong>10 to 25 Eco Points</strong> upon verified municipal collection.
                     </span>
@@ -503,7 +498,7 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-md border border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="aspect-video rounded overflow-hidden border border-slate-200 bg-slate-900">
                   <img
                     src={photoUrl || SAMPLE_WASTE_PHOTOS[0].url}
@@ -514,10 +509,10 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                 <div className="sm:col-span-2 space-y-2 text-xs">
                   <div>
                     <span className="text-slate-500">Category:</span>
-                    <span className="ml-2 font-semibold text-slate-900 bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="ml-2 font-semibold text-slate-900">
                       {wasteCategory}
                     </span>
-                    <span className="ml-2 font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                    <span className="ml-2 font-semibold text-amber-800">
                       {urgency} Priority
                     </span>
                   </div>
@@ -545,11 +540,11 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                 </div>
               </div>
 
-              <div className="p-3 bg-blue-50 border border-blue-200 rounded-md text-xs text-blue-900 flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+              <div className="pt-3 border-t border-slate-200 text-xs text-slate-700 flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-950 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold">Civic Verification Notice</p>
-                  <p className="text-[11px] text-blue-800 mt-0.5">
+                  <p className="text-[11px] text-slate-600 mt-1">
                     Municipal officers review reports for validation and dispatch collection units according to ward schedules.
                   </p>
                 </div>
@@ -560,17 +555,17 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
           {/* STEP 5: SUCCESS CONFIRMATION */}
           {step === 5 && submittedReport && (
             <div className="py-8 text-center space-y-4">
-              <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 rounded-full border border-emerald-950 text-emerald-950 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <div>
                 <h4 className="text-lg font-bold text-slate-900">Report Successfully Lodged</h4>
                 <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto">
-                  Your incident has been transmitted to the Kathmandu Metropolitan Waste Operations Desk.
+                  Your incident has been transmitted to the Kalaiya Municipal Waste Operations Desk.
                 </p>
               </div>
 
-              <div className="inline-block bg-slate-50 border border-slate-200 rounded-md px-5 py-3 text-left">
+              <div className="inline-block border-l-2 border-emerald-950 pl-4 text-left">
                 <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">
                   Official Tracking Code
                 </p>
@@ -588,11 +583,11 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
         </div>
 
         {/* Modal Footer / Navigation Buttons */}
-        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <div className="px-6 py-3 border-t border-slate-200 flex items-center justify-between">
           {step === 5 ? (
             <button
               onClick={handleReset}
-              className="w-full py-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs rounded-md shadow-xs transition-colors cursor-pointer border border-emerald-950"
+              className="w-full py-2 bg-emerald-950 hover:bg-emerald-900 text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer"
             >
               Return to Citizen Dashboard
             </button>
@@ -633,7 +628,7 @@ export const ReportWasteModal: React.FC<ReportWasteModalProps> = ({ isOpen, onCl
                     handleSubmit();
                   }
                 }}
-                className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 disabled:opacity-50 text-white font-semibold text-xs rounded-md shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer border border-emerald-950"
+                className="px-4 py-2 bg-emerald-950 hover:bg-emerald-900 disabled:opacity-50 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 {isSubmitting ? (
                   <span>Transmitting...</span>

@@ -12,9 +12,9 @@ export class AdminService {
     baseReportPoints: 10,
     recyclingBonusPoints: 10,
     highQualityBonusPoints: 5,
-    municipalityName: 'Kathmandu Metropolitan Waste Authority',
-    contactEmail: 'sanitation@kathmandu.gov.np',
-    hotlinePhone: '1180 (Toll Free Kathmandu Civic Helpline)',
+    municipalityName: 'Kalaiya Sub-Metropolitan City',
+    contactEmail: 'sanitation@econepal.org',
+    hotlinePhone: 'Configure local municipal hotline',
   };
 
   constructor(

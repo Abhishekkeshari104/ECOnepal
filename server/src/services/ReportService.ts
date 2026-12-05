@@ -51,9 +51,9 @@ export class ReportService {
       location: {
         latitude: data.location.latitude,
         longitude: data.location.longitude,
-        address: data.location.address || 'Kathmandu Valley, Nepal',
+        address: data.location.address || 'Kalaiya, Bara, Nepal',
         wardNumber: data.location.wardNumber || citizen.wardNumber || 3,
-        municipality: data.location.municipality || citizen.municipality || 'Kathmandu Metropolitan City',
+        municipality: data.location.municipality || citizen.municipality || 'Kalaiya Sub-Metropolitan City',
         landmark: data.location.landmark,
       },
       status: 'SUBMITTED',

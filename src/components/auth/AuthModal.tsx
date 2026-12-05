@@ -40,7 +40,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           role,
           phone,
           wardNumber,
-          municipality: 'Kathmandu Metropolitan City',
+          municipality: 'Kalaiya Sub-Metropolitan City',
         });
       }
       onClose();
@@ -65,18 +65,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
       <div
         id="auth-modal"
-        className="relative w-full max-w-md bg-white rounded-lg shadow-xl overflow-hidden border border-slate-200"
+        className="relative w-full max-w-md bg-white rounded-2xl overflow-hidden border border-slate-200"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-emerald-950 text-white flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold tracking-tight">
               {mode === 'LOGIN' ? 'Sign In to Eco Nepal' : 'Create Civic Identity Account'}
             </h3>
-            <p className="text-xs text-emerald-200 mt-0.5">
+            <p className="text-xs text-emerald-100 mt-1">
               {mode === 'LOGIN'
                 ? 'Access your municipal solid waste reporting portal'
                 : 'Join community cleanliness efforts in Nepal'}
@@ -104,7 +104,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             type="button"
             onClick={handleGoogle}
             disabled={loading}
-            className="w-full py-2 px-4 border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-md transition-colors flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
+            className="w-full py-2 px-4 border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path
@@ -173,7 +173,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       onChange={(e) => setWardNumber(parseInt(e.target.value, 10))}
                       className="w-full p-2 border border-slate-300 rounded-md focus:ring-1 focus:ring-emerald-800 focus:outline-hidden text-slate-900 font-medium"
                     >
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 16, 32].map((w) => (
+                      {Array.from({ length: 27 }, (_, index) => index + 1).map((w) => (
                         <option key={w} value={w}>
                           Ward {w}
                         </option>
@@ -231,7 +231,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-2 bg-emerald-800 hover:bg-emerald-900 disabled:opacity-50 text-white font-semibold rounded-md shadow-xs transition-colors cursor-pointer border border-emerald-950"
+              className="w-full mt-2 py-2 bg-emerald-950 hover:bg-emerald-900 disabled:opacity-50 text-white font-semibold rounded-lg transition-colors cursor-pointer"
             >
               {loading
                 ? 'Processing...'

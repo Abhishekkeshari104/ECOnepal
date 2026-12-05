@@ -11,6 +11,7 @@ import { RewardsModal } from './components/citizen/RewardsModal';
 import { AuthModal } from './components/auth/AuthModal';
 import { WasteReport } from './types';
 import { api } from './services/api';
+import { Leaf } from 'lucide-react';
 
 const AppContent: React.FC = () => {
   const { role, isLoading } = useAuth();
@@ -38,10 +39,10 @@ const AppContent: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#f4f5f8] flex items-center justify-center p-4">
         <div className="text-center space-y-3">
-          <div className="w-12 h-12 rounded-lg bg-emerald-800 text-white flex items-center justify-center text-xl font-bold mx-auto">
-            🇳🇵
+          <div className="w-12 h-12 rounded-lg bg-emerald-950 text-white flex items-center justify-center mx-auto">
+            <Leaf className="w-5 h-5" strokeWidth={1.75} />
           </div>
           <p className="text-xs font-semibold text-slate-700">Connecting to Eco Nepal Civic System...</p>
         </div>
@@ -50,7 +51,7 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100/60 text-slate-900 flex flex-col font-sans antialiased">
+    <div className="min-h-screen bg-[#f4f5f8] text-slate-900 flex flex-col font-sans antialiased">
       {/* Platform Navigation */}
       <Navbar
         onOpenReportModal={() => setShowReportModal(true)}
@@ -59,7 +60,7 @@ const AppContent: React.FC = () => {
       />
 
       {/* Main View Portals */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
         {role === 'CITIZEN' && (
           <CitizenDashboard
             onOpenReportModal={() => setShowReportModal(true)}
@@ -84,14 +85,14 @@ const AppContent: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-800">ECO NEPAL</span>
             <span>•</span>
-            <span>Kathmandu Solid Waste Management & Sanitation Initiative</span>
+            <span>Kalaiya Solid Waste Management & Sanitation Initiative</span>
           </div>
           <div className="flex items-center gap-4 text-[11px]">
-            <span>Helpline: <strong>1180 (Toll-Free)</strong></span>
+            <span>Bara District • Madhesh Province</span>
             <span>•</span>
             <span>Clean City Citizen Charter</span>
             <span>•</span>
-            <span>Kathmandu Metropolitan City</span>
+            <span>Kalaiya Sub-Metropolitan City</span>
           </div>
         </div>
       </footer>

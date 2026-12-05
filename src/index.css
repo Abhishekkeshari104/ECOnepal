@@ -9,22 +9,61 @@
   body {
     font-family: var(--font-sans);
     color: #0f172a;
-    background-color: #f8fafc;
+    background-color: #f4f5f8;
   }
 
-  /* Refined, clean focus styles for civic accessibility */
   *:focus-visible {
-    outline: 2px solid #166534;
+    outline: 2px solid #064e3b;
     outline-offset: 2px;
   }
+
+  ::selection {
+    color: #fff;
+    background: #064e3b;
+  }
 }
 
-/* Custom map marker animations and clean styling */
 .custom-picker-pin, .route-target-pin, .collector-gps-pin {
-  transition: transform 0.15s ease-out;
+  transition: transform 200ms ease-out;
 }
 
-/* Civic card hover state */
+.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75px;
+}
+
+.transition-colors,
+.transition-all,
+.transition-opacity,
+.transition-transform {
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
 .civic-card-interactive {
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 200ms ease-out;
+}
+
+.civic-card-interactive:hover {
+  border-color: #064e3b;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
+.leaflet-control-zoom a {
+  color: #064e3b !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,5 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Clock3, Crosshair, MapPin, Truck } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { WasteReport, CollectorProfile, ReportStatus } from '../../types';
 
 interface LeafletMapProps {
@@ -30,14 +33,21 @@ const GIS_STATUS_CONFIG: Record<
 > = {
   SUBMITTED: { bg: '#D97706', ring: '#FDE68A', label: 'Submitted', group: 'unverified' },
   UNDER_REVIEW: { bg: '#B45309', ring: '#FDE68A', label: 'Under Review', group: 'unverified' },
-  VERIFIED: { bg: '#2563EB', ring: '#BFDBFE', label: 'Verified', group: 'assigned' },
-  ASSIGNED: { bg: '#1D4ED8', ring: '#DBEAFE', label: 'Assigned', group: 'assigned' },
-  COLLECTOR_EN_ROUTE: { bg: '#0284C7', ring: '#BAE6FD', label: 'In Progress', group: 'progress' },
+  VERIFIED: { bg: '#064E3B', ring: '#D1FAE5', label: 'Verified', group: 'assigned' },
+  ASSIGNED: { bg: '#047857', ring: '#A7F3D0', label: 'Assigned', group: 'assigned' },
+  COLLECTOR_EN_ROUTE: { bg: '#059669', ring: '#D1FAE5', label: 'In Progress', group: 'progress' },
   COLLECTED: { bg: '#166534', ring: '#BBF7D0', label: 'Cleaned', group: 'cleaned' },
   VERIFIED_COMPLETED: { bg: '#14532D', ring: '#86EFAC', label: 'Completed', group: 'cleaned' },
   REJECTED: { bg: '#BE123C', ring: '#FECDD3', label: 'Rejected', group: 'unverified' },
   CANCELLED: { bg: '#64748B', ring: '#E2E8F0', label: 'Cancelled', group: 'unverified' },
 };
+
+const renderMapIcon = (Icon: LucideIcon) =>
+  renderToStaticMarkup(<Icon size={16} strokeWidth={1.75} aria-hidden="true" />);
+
+const truckIcon = renderMapIcon(Truck);
+const locationIcon = renderMapIcon(MapPin);
+const clockIcon = renderMapIcon(Clock3);
 
 export const LeafletMap: React.FC<LeafletMapProps> = ({
   selectableLocation,
@@ -56,13 +66,13 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
   const mapInstanceRef = useRef<L.Map | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
 
-  // Default center: Kathmandu Valley (27.7172, 85.3240)
-  const defaultLat = selectableLocation?.latitude || targetReport?.location.latitude || 27.7172;
-  const defaultLng = selectableLocation?.longitude || targetReport?.location.longitude || 85.324;
+  // Default center: Kalaiya, Bara (27.0304, 84.9065)
+  const defaultLat = selectableLocation?.latitude || targetReport?.location.latitude || 27.0304;
+  const defaultLng = selectableLocation?.longitude || targetReport?.location.longitude || 84.9065;
 
   const handleRecenter = () => {
     if (mapInstanceRef.current) {
-      mapInstanceRef.current.setView([27.7172, 85.324], 13);
+      mapInstanceRef.current.setView([27.0304, 84.9065], 13);
     }
   };
 
@@ -121,10 +131,10 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
         className: 'custom-picker-pin',
         html: `
           <div style="position: relative; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%);">
-            <div style="background: #166534; color: white; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.025em; box-shadow: 0 2px 4px rgba(0,0,0,0.25); white-space: nowrap; margin-bottom: 2px; border: 1px solid rgba(255,255,255,0.4);">
+            <div style="background: #064e3b; color: white; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.025em; white-space: nowrap; margin-bottom: 2px; border: 1px solid rgba(255,255,255,0.4);">
               TARGET INCIDENT
             </div>
-            <div style="width: 22px; height: 22px; background: #166534; border: 2.5px solid white; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 3px 6px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+            <div style="width: 22px; height: 22px; background: #064e3b; border: 2px solid white; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center;">
               <div style="width: 6px; height: 6px; background: white; border-radius: 50%; transform: rotate(45deg);"></div>
             </div>
           </div>
@@ -158,10 +168,10 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
         className: 'route-target-pin',
         html: `
           <div style="position: relative; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%);">
-            <div style="background-color: ${targetCfg.bg}; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-bottom: 2px; font-family: monospace; box-shadow: 0 2px 4px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.3);">
+            <div style="background-color: ${targetCfg.bg}; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-bottom: 2px; font-family: monospace; border: 1px solid rgba(255,255,255,0.3);">
               ${targetReport.reportCode}
             </div>
-            <div style="width: 22px; height: 22px; background: ${targetCfg.bg}; border: 2px solid white; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 4px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center;">
+            <div style="width: 22px; height: 22px; background: ${targetCfg.bg}; border: 2px solid white; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center;">
               <div style="width: 6px; height: 6px; background: white; border-radius: 50%; transform: rotate(45deg);"></div>
             </div>
           </div>
@@ -185,8 +195,8 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
         const vehicleIcon = L.divIcon({
           className: 'route-vehicle-pin',
           html: `
-            <div style="transform: translate(-50%, -50%); width: 28px; height: 28px; background: #166534; border: 2px solid white; border-radius: 6px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 6px rgba(0,0,0,0.35);">
-              <span style="font-size: 13px;">🚛</span>
+            <div style="transform: translate(-50%, -50%); width: 28px; height: 28px; background: #064e3b; border: 2px solid white; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white;">
+              ${truckIcon}
             </div>
           `,
           iconSize: [0, 0],
@@ -229,7 +239,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
       // Clean GIS dot marker with white border and outer halo
       const markerHtml = `
         <div style="transform: translate(-50%, -50%); cursor: pointer; display: flex; align-items: center; justify-content: center;">
-          <div style="width: 14px; height: 14px; background: ${cfg.bg}; border: 2px solid #FFFFFF; border-radius: 50%; box-shadow: 0 0 0 2px ${cfg.ring}, 0 2px 4px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center;">
+          <div style="width: 14px; height: 14px; background: ${cfg.bg}; border: 2px solid #FFFFFF; border-radius: 50%; outline: 1px solid ${cfg.ring}; display: flex; align-items: center; justify-content: center;">
           </div>
         </div>
       `;
@@ -268,11 +278,11 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
           </div>
 
           <div style="color: #475569; font-size: 11px; margin-bottom: 4px;">
-            📍 Ward ${rep.location.wardNumber || '1'} • ${rep.location.address}
+            <span style="display:inline-flex;align-items:center;gap:4px;">${locationIcon} Ward ${rep.location.wardNumber || '1'} • ${rep.location.address}</span>
           </div>
 
           <div style="color: #64748B; font-size: 10px; margin-bottom: 8px;">
-            🕒 Reported: ${formattedTime}
+            <span style="display:inline-flex;align-items:center;gap:4px;">${clockIcon} Reported: ${formattedTime}</span>
           </div>
 
           <p style="color: #334155; font-size: 11px; margin: 0 0 8px 0; line-height: 1.35; max-height: 48px; overflow: hidden;">
@@ -281,7 +291,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
 
           <button
             onclick="window.__openReportDetail && window.__openReportDetail('${rep.id}')"
-            style="width: 100%; padding: 5px 8px; background: #166534; color: white; border: none; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer; text-align: center;"
+            style="width: 100%; padding: 5px 8px; background: #064e3b; color: white; border: none; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer; text-align: center;"
           >
             Inspect Case Details →
           </button>
@@ -297,8 +307,8 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
       const colIcon = L.divIcon({
         className: 'collector-fleet-pin',
         html: `
-          <div style="transform: translate(-50%, -50%); width: 26px; height: 26px; background: #166534; border: 2px solid white; border-radius: 6px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">
-            <span style="font-size: 13px;">🚛</span>
+          <div style="transform: translate(-50%, -50%); width: 28px; height: 28px; background: #064e3b; border: 2px solid white; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white;">
+              ${truckIcon}
           </div>
         `,
         iconSize: [0, 0],
@@ -337,7 +347,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
   return (
     <div
       id="leaflet-map-wrapper"
-      className={`relative w-full rounded-md overflow-hidden border border-slate-200 shadow-2xs z-0 ${className}`}
+      className={`relative w-full rounded-lg overflow-hidden border border-slate-200 z-0 ${className}`}
       style={{ height }}
     >
       <div ref={mapContainerRef} className="w-full h-full" />
@@ -348,28 +358,28 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
           <button
             type="button"
             onClick={handleRecenter}
-            className="px-2.5 py-1 bg-white/95 hover:bg-white text-slate-800 text-[11px] font-semibold rounded shadow-xs border border-slate-300 transition-colors flex items-center gap-1 cursor-pointer backdrop-blur-xs"
-            title="Recenter view on Kathmandu Metropolitan area"
+            className="px-2.5 py-1.5 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold rounded border border-slate-300 transition-colors flex items-center gap-1.5 cursor-pointer"
+            title="Recenter view on Kalaiya, Bara"
           >
-            <span>⌖</span> Re-center Valley
+            <Crosshair className="w-4 h-4 text-emerald-950" /> Re-center Kalaiya
           </button>
         </div>
       )}
 
       {/* Municipal GIS Legend Bar (Prompt Section 12) */}
       {!isPickerMode && reports.length > 0 && (
-        <div className="absolute bottom-2.5 left-2.5 z-400 bg-white/95 backdrop-blur-xs border border-slate-300 rounded px-2.5 py-1.5 shadow-xs text-[11px] flex items-center gap-3 flex-wrap">
+        <div className="absolute bottom-2.5 left-2.5 z-400 bg-white border border-slate-300 rounded px-2.5 py-1.5 text-[11px] flex items-center gap-3 flex-wrap">
           <span className="font-semibold text-slate-700 text-[10px] uppercase tracking-wider">GIS Layer:</span>
           <span className="inline-flex items-center gap-1 text-slate-700">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-600 border border-amber-300 inline-block" />
             <span>Unverified</span>
           </span>
           <span className="inline-flex items-center gap-1 text-slate-700">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600 border border-blue-300 inline-block" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-950 border border-emerald-300 inline-block" />
             <span>Assigned</span>
           </span>
           <span className="inline-flex items-center gap-1 text-slate-700">
-            <span className="w-2.5 h-2.5 rounded-full bg-sky-600 border border-sky-300 inline-block" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 border border-emerald-300 inline-block" />
             <span>In Progress</span>
           </span>
           <span className="inline-flex items-center gap-1 text-slate-700">
@@ -378,7 +388,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
           </span>
           {collectors.length > 0 && (
             <span className="inline-flex items-center gap-1 text-slate-700">
-              <span className="w-3.5 h-3.5 rounded bg-emerald-800 text-white text-[9px] flex items-center justify-center inline-block">🚛</span>
+              <span className="inline-flex items-center text-emerald-950">{truckIcon}</span>
               <span>Vehicle</span>
             </span>
           )}
